@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simi. Always Becoming.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0b0909;
+  --surface: #131010;
+  --surface-2: #1a1517;
+  --rose: #e0407a;
+  --rose-dim: #9c1f4e;
+  --mauve: #b05080;
+  --gold: #d4a843;
+  --gold-dim: #7a5c20;
+  --gold-light: #f0c96a;
+  --gold-pale: #e8d49a;
+  --silver: #b0a4a8;
+  --text: #ede5e8;
+  --muted: #7a6a6e;
+  --border: rgba(212,168,67,0.18);
+  --border-rose: rgba(224,64,122,0.25);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 300;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: rgba(11,9,9,0.93);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: none;
+  gap: 1.8rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  transition: border-color 0.3s;
+}
+
+.nav-search:focus-within { border-color: var(--gold-dim); }
+
+.nav-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 300;
+  width: 140px;
+  letter-spacing: 0.05em;
+}
+
+.nav-search input::placeholder { color: var(--muted); }
+
+.nav-search svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--muted);
+  flex-shrink: 0;
+  transition: stroke 0.3s;
+}
+
+.nav-search:focus-within svg { stroke: var(--gold); }
+
+.search-highlight {
+  background: rgba(212,168,67,0.25);
+  color: var(--gold-light);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.search-no-results {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-2);
+  border: 1px solid var(--border-rose);
+  color: var(--silver);
+  font-size: 0.78rem;
+  padding: 0.6rem 1.4rem;
+  letter-spacing: 0.05em;
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.search-no-results.show { opacity: 1; }
+
+/* HERO */
+#hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 6rem 1.5rem 3rem;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(224,64,122,0.13) 0%, transparent 55%),
+    radial-gradient(ellipse at 25% 85%, rgba(212,168,67,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(176,80,128,0.05) 0%, transparent 70%),
+    var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(212,168,67,0.03) 80px);
+  pointer-events: none;
+}
+
+.hero-image {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 2.5rem;
+}
+
+.hero-image::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid var(--border);
+  z-index: 0;
+}
+
+.hero-image::after {
+  content: '';
+  position: absolute;
+  bottom: -12px; right: -12px;
+  width: 60%; height: 60%;
+  border: 1px solid var(--gold-dim);
+  z-index: 0;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter: grayscale(15%) contrast(1.05);
+}
+
+.hero-text { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 12vw, 5rem);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--text);
+  margin-bottom: 0.8rem;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--rose);
+  display: block;
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--silver);
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--gold-dim);
+}
+
+.hero-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+.btn-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--rose-dim);
+  color: var(--rose);
+  transition: all 0.3s;
+  background: transparent;
+}
+
+.btn:hover { background: var(--rose); color: var(--bg); border-color: var(--rose); }
+
+.btn-gold { border-color: var(--gold-dim); color: var(--gold); }
+.btn-gold:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+/* SECTION BASE */
+section { padding: 4rem 1.5rem; }
+
+.section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 7vw, 3rem);
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+
+.section-title em { font-style: italic; color: var(--rose); }
+
+.section-intro {
+  font-size: 0.92rem;
+  color: var(--silver);
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+
+.divider {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin-bottom: 2rem;
+}
+
+/* ABOUT */
+#about { background: var(--surface); }
+
+.about-video {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.about-video::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: -10px; bottom: -10px;
+  border: 1px solid var(--border);
+  z-index: 0;
+}
+
+.about-video video {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.about-content p {
+  font-size: 0.92rem;
+  color: var(--silver);
+  margin-bottom: 1.1rem;
+}
+
+.about-content p strong { color: var(--text); font-weight: 500; }
+
+.trait-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.trait {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border-rose);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: rgba(224,64,122,0.07);
+}
+
+/* STEP CARDS */
+.step-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.step-card {
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.step-card:hover {
+  border-color: var(--gold-dim);
+  transform: translateY(-2px);
+}
+
+.step-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--gold-dim);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.step-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.step-card p {
+  font-size: 0.86rem;
+  color: var(--silver);
+  line-height: 1.7;
+  margin-bottom: 0.8rem;
+}
+
+.step-card ul {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.step-card ul li {
+  font-size: 0.83rem;
+  color: var(--silver);
+  padding: 0.28rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.step-card ul li::before {
+  content: '';
+  width: 3px; height: 3px;
+  background: var(--rose);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.55rem;
+}
+
+/* COMMUNICATION */
+#communication { background: var(--bg); }
+
+/* MARKETING */
+#marketing { background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+#marketing .step-card { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.06); }
+#marketing .step-card:hover { border-color: var(--border); }
+
+/* SOCIAL GROWTH */
+#social { background: var(--bg); }
+
+/* BUSINESS */
+#business { background: var(--surface); }
+
+/* DAILY STANDARD */
+#daily {
+  background: var(--rose-dim);
+  background: linear-gradient(135deg, #1a0a10 0%, #0f0709 100%);
+  border-top: 1px solid var(--border-rose);
+  border-bottom: 1px solid var(--border-rose);
+}
+
+#daily .section-label { color: var(--gold-light); }
+#daily .section-title { color: var(--text); }
+#daily .divider { background: linear-gradient(90deg, var(--rose), transparent); }
+#daily .section-intro { color: rgba(237,229,232,0.7); }
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.daily-card {
+  padding: 1.6rem;
+  border: 1px solid rgba(224,64,122,0.2);
+  background: rgba(224,64,122,0.05);
+  transition: background 0.3s;
+}
+
+.daily-card:hover { background: rgba(224,64,122,0.09); }
+
+.daily-time {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 0.5rem;
+}
+
+.daily-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.daily-card p {
+  font-size: 0.85rem;
+  color: rgba(237,229,232,0.65);
+  line-height: 1.7;
+}
+
+/* AFFIRMATIONS */
+#affirmations { background: var(--bg); }
+
+.affirmation-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 0.5rem;
+}
+
+.affirmation {
+  padding: 1.8rem 1.5rem;
+  background: var(--bg);
+  transition: background 0.3s;
+}
+
+.affirmation:hover { background: var(--surface); }
+
+.affirmation p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.affirmation p span {
+  color: var(--rose);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ROADMAP */
+#roadmap { background: var(--surface-2); border-top: 1px solid var(--border); }
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.roadmap-card {
+  padding: 1.8rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.roadmap-card:hover { border-color: var(--gold-dim); transform: translateY(-3px); }
+
+.roadmap-card::before {
+  content: attr(data-phase);
+  position: absolute;
+  top: 0; left: 1.5rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 0.18rem 0.6rem;
+  transform: translateY(-50%);
+}
+
+.roadmap-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--gold-light);
+  margin-bottom: 0.6rem;
+}
+
+.roadmap-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+
+.roadmap-card ul { list-style: none; }
+
+.roadmap-card ul li {
+  font-size: 0.83rem;
+  color: var(--silver);
+  padding: 0.28rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.roadmap-card ul li::before {
+  content: '';
+  width: 3px; height: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* WINS */
+#wins { background: var(--surface); }
+
+.wins-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.win-item {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  padding: 1.4rem;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: border-color 0.3s;
+}
+
+.win-item:hover { border-color: var(--border); }
+
+.win-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--gold-dim);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 2.2rem;
+}
+
+.win-text h4 { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; }
+.win-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+/* FOOTER */
+footer {
+  background: #060405;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.footer-tagline {
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+footer p { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+
+/* TABLET */
+@media (min-width: 640px) {
+  nav { padding: 1rem 2.5rem; }
+  section { padding: 5rem 2.5rem; }
+
+  #hero {
+    padding: 7rem 2.5rem 4rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .hero-image { order: 2; flex: 0 0 280px; margin: 0; }
+  .hero-image img { height: 420px; }
+  .hero-text { flex: 1; order: 1; }
+
+  .step-grid { grid-template-columns: 1fr 1fr; }
+  .roadmap-grid { grid-template-columns: 1fr 1fr; }
+  .wins-list { grid-template-columns: 1fr 1fr; }
+  .daily-grid { grid-template-columns: 1fr 1fr; }
+  .affirmation-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  nav { padding: 1.1rem 4rem; }
+  .nav-links { display: flex; }
+  section { padding: 6rem 4rem; }
+
+  #hero { padding: 0 4rem; min-height: 100svh; gap: 5rem; }
+  .hero-image { flex: 0 0 420px; }
+  .hero-image img { height: 560px; }
+
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-video { margin-bottom: 0; }
+
+  .step-grid { grid-template-columns: repeat(3, 1fr); }
+  .roadmap-grid { grid-template-columns: repeat(3, 1fr); }
+  .daily-grid { grid-template-columns: repeat(3, 1fr); }
+  .affirmation-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Simi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#communication">Communication</a></li>
+    <li><a href="#marketing">Marketing</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#business">Business</a></li>
+    <li><a href="#daily">Daily</a></li>
+  </ul>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search the page..." autocomplete="off" />
+  </div>
+</nav>
+<div class="search-no-results" id="noResults">No results found</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-image">
+    <img src="pic.jpeg" alt="Simi" />
+  </div>
+  <div class="hero-text">
+    <p class="hero-eyebrow">Personal Brand</p>
+    <h1 class="hero-name">Simi<em>Always Becoming.</em></h1>
+    <p class="hero-tagline">CS student. Nail artist. Thinker. Builder.</p>
+    <p class="hero-desc">She is not waiting to arrive. She is already in motion, growing her craft, sharpening her voice, and building something that is entirely her own.</p>
+    <div class="btn-row">
+      <a href="#about" class="btn">Meet Simi</a>
+      <a href="#communication" class="btn btn-gold">Her System</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-video">
+    <video controls poster="pic.jpeg">
+      <source src="video.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="about-content">
+    <p class="section-label">Who She Is</p>
+    <h2 class="section-title">Okay so<br><em>this is me.</em></h2>
+    <div class="divider"></div>
+    <p>I am doing CS, I do nails, I have a lot of opinions and zero plans to keep them to myself. People act like that is too much. It is not. It is just me.</p>
+    <p>I am still figuring things out honestly. But I know what I want, I know what I stand for, and I am not waiting for anyone to give me permission to start.</p>
+    <p>This page is me talking to myself. Keeping myself accountable. Reminding myself who I am on the days I forget.</p>
+    <div class="trait-list">
+      <span class="trait">CS Student</span>
+      <span class="trait">Nail Technician</span>
+      <span class="trait">Feminist</span>
+      <span class="trait">Creative</span>
+      <span class="trait">Opinionated</span>
+      <span class="trait">Entrepreneur</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNICATION -->
+<section id="communication">
+  <p class="section-label">Let us talk about talking</p>
+  <h2 class="section-title">Simi,<br><em>open your mouth.</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">Not in a rude way. In a you-have-things-to-say-so-say-them way. Communication is literally the cheat code and you already have it, you just need to use it on purpose.</p>
+  <div class="step-grid">
+    <div class="step-card">
+      <h3>Know what you are actually saying</h3>
+      <p>Before you open your mouth, know your point. Not a whole speech. Just the one thing you want them to walk away with. You lose people when you are still figuring it out mid-sentence. Think first. Then talk.</p>
+    </div>
+    <div class="step-card">
+      <h3>Walk in like you belong there</h3>
+      <p>Because you do. Stop shrinking at the door. Head up, shoulders back, make eye contact before you even say hello. The room reads your energy before you speak. Make it say something good.</p>
+    </div>
+    <div class="step-card">
+      <h3>Your intro is your first impression, make it stick</h3>
+      <p>You have about 30 seconds before people decide how they feel about you. Lead with what you do and what makes you interesting. Not your full CV. Just enough to make them want to know more.</p>
+    </div>
+    <div class="step-card">
+      <h3>Actually listen, like for real</h3>
+      <p>You know how you can tell when someone is just waiting for their turn to talk? Do not be that person. When someone is speaking, be there. Ask the follow-up question. Make them feel heard. That is how you become someone people want to talk to.</p>
+    </div>
+    <div class="step-card">
+      <h3>Hard conversations are not optional</h3>
+      <p>Avoiding it does not make it go away. It just makes it worse and more awkward later. Say the thing. Calmly, directly, without making it personal. You will feel so much better after and so will they.</p>
+    </div>
+    <div class="step-card">
+      <h3>Follow up or it did not happen</h3>
+      <p>You met someone great. You had a whole moment. And then you never spoke again. That is on you. Send the message. Reference something real from the conversation. Do not let good connections just expire.</p>
+    </div>
+  </div>
+</section>
+<!-- MARKETING -->
+<section id="marketing">
+  <p class="section-label">Your name is a brand</p>
+  <h2 class="section-title">Market yourself<br><em>or stay invisible.</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">Nobody is going to hype you up the way you can hype yourself. And no, that is not arrogance. That is just knowing your worth and making sure other people know it too.</p>
+  <div class="step-grid">
+    <div class="step-card">
+      <h3>You are the only you, use that</h3>
+      <p>CS student who also does nails and has opinions about everything? That is not confusing. That is a whole personality. Stop trying to fit into one box. The overlap is your brand. Own it completely.</p>
+    </div>
+    <div class="step-card">
+      <h3>Start before you feel ready</h3>
+      <p>You are never going to feel ready. Post anyway. Put your work out there anyway. The people who win are not the most talented ones, they are the ones who showed up before it made sense to.</p>
+    </div>
+    <div class="step-card">
+      <h3>Your content should do three things</h3>
+      <p>Teach something. Show your personality. Show your work. That is it. Rotate between those three and you will never run out of things to post. Pick one and do it today.</p>
+    </div>
+    <div class="step-card">
+      <h3>Talk to one person, not everyone</h3>
+      <p>When you try to speak to everyone you end up speaking to nobody. Picture one specific person who needs what you have. Write for her. Talk to her. She is out there looking for exactly you.</p>
+    </div>
+    <div class="step-card">
+      <h3>How you show up is your marketing</h3>
+      <p>Before any post or pitch, the way you carry yourself is already marketing. Are you reliable? Do you deliver? Do people leave interactions with you feeling good? That is your real brand.</p>
+    </div>
+    <div class="step-card">
+      <h3>Pitch yourself without flinching</h3>
+      <p>When someone asks what you do, tell them confidently. Not apologetically. Not with a disclaimer. Lead with the value you bring. You have a CS degree in progress and a nail business. That is not small. Say it like it is not small.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL GROWTH -->
+<section id="social">
+  <p class="section-label">Your circle matters</p>
+  <h2 class="section-title">Grow your world<br><em>on purpose.</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">The people around you are either pulling you forward or keeping you comfortable. Comfortable is not always good. Build your circle like it is the most important thing you own, because it kind of is.</p>
+  <div class="step-grid">
+    <div class="step-card">
+      <h3>Know who is in your corner</h3>
+      <p>Look around. Who is actually cheering for you? Who challenges you to be better? Who do you learn from just by being near them? Those are your people. Invest in them. Protect that energy.</p>
+    </div>
+    <div class="step-card">
+      <h3>Your online presence is always on</h3>
+      <p>While you are sleeping, your profile is out there introducing you to people. Make sure it is saying the right things. Clean it up. Post consistently. Engage like a real person, not a ghost who only appears when they need something.</p>
+    </div>
+    <div class="step-card">
+      <h3>Collab instead of competing</h3>
+      <p>There is enough room. Find people doing interesting things and build with them. A collaboration puts you in front of a whole new audience and makes both of you look better. Stop watching from the sidelines.</p>
+    </div>
+    <div class="step-card">
+      <h3>Followers are not community</h3>
+      <p>Numbers are vanity. Real community is people who actually care what you think, who show up for you, who tell their friends about you. Build that. Reply to people. Ask real questions. Be present.</p>
+    </div>
+    <div class="step-card">
+      <h3>Get in the room</h3>
+      <p>Some doors only open in person. Events, meetups, industry things, go. Introduce yourself to people who intimidate you a little. That feeling means they are worth knowing. Follow up after. Always follow up after.</p>
+    </div>
+    <div class="step-card">
+      <h3>Not everyone deserves your energy</h3>
+      <p>Some people are just draining and that is fine, just stop giving them access to you. Your time and energy are finite. Spend them on people who actually add something. Saying no to the wrong people is how you make space for the right ones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="business">
+  <p class="section-label">The nail thing is a whole business</p>
+  <h2 class="section-title">Stop playing small<br><em>with your craft.</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">You are good at this. Like actually good. And good at something plus smart enough to run it like a business is a dangerous combination. Use it.</p>
+  <div class="step-grid">
+    <div class="step-card">
+      <h3>Charge what you are worth, not what feels safe</h3>
+      <p>Undercharging is not being humble. It is leaving money on the table and telling people your work is not that serious. It is that serious. Look at what others charge. Charge accordingly. Raise it as you grow.</p>
+    </div>
+    <div class="step-card">
+      <h3>Your portfolio is your loudest sales pitch</h3>
+      <p>Every set you do is content. Photograph it properly, good light, clean background, close up. Post it. Let the work speak before you even have to. A strong portfolio sells while you sleep.</p>
+    </div>
+    <div class="step-card">
+      <h3>Getting clients is easy, keeping them is the skill</h3>
+      <p>One happy client who comes back is worth ten new ones. Follow up after appointments. Remember their preferences. Make them feel like they are your favourite. Because honestly, they all should be.</p>
+    </div>
+    <div class="step-card">
+      <h3>Track your money or lose it</h3>
+      <p>You cannot grow what you cannot see. Know what is coming in, know what is going out. Keep your business money separate from your personal money. Even if it is small right now, treat it like it is not.</p>
+    </div>
+    <div class="step-card">
+      <h3>Think studio, not bedroom</h3>
+      <p>The bedroom setup is the beginning, not the destination. Start thinking about what the next level looks like. A proper space. A waitlist. Maybe a team one day. Set the target and work backwards from it.</p>
+    </div>
+    <div class="step-card">
+      <h3>You have a CS brain, use it on your business</h3>
+      <p>Most nail techs cannot build their own booking system or analyse which services make the most money. You can. That is your edge. Use technology to run your business smarter than everyone else in the room.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY STANDARD -->
+<section id="daily">
+  <p class="section-label">Every single day</p>
+  <h2 class="section-title">The version of you<br><em>you are building.</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">Big goals are just small daily decisions stacked on top of each other. This is what Simi does every day to stay close to the person she is becoming.</p>
+  <div class="daily-grid">
+    <div class="daily-card">
+      <p class="daily-time">Morning</p>
+      <h3>Before the phone, set the tone</h3>
+      <p>Five minutes. No scrolling. Just you and your thoughts. What do you want today to feel like? What are you working toward? Remind yourself before the world gets loud.</p>
+    </div>
+    <div class="daily-card">
+      <p class="daily-time">Daily</p>
+      <h3>Learn one thing on purpose</h3>
+      <p>Not the random stuff the algorithm throws at you. Something you actually chose. A concept in CS, something about running a business, something about the world. Stay curious on purpose.</p>
+    </div>
+    <div class="daily-card">
+      <p class="daily-time">Daily</p>
+      <h3>Make something</h3>
+      <p>A post. A design. A set of nails. A few lines of code. Something that did not exist before you touched it. Creation keeps you connected to why you started all of this.</p>
+    </div>
+    <div class="daily-card">
+      <p class="daily-time">Daily</p>
+      <h3>Actually talk to someone</h3>
+      <p>Not just a reaction or a like. A real interaction. Check in on someone. Reply properly. Have a conversation that goes somewhere. Relationships are built in the small moments, not the big ones.</p>
+    </div>
+    <div class="daily-card">
+      <p class="daily-time">Evening</p>
+      <h3>Be honest with yourself</h3>
+      <p>Did you do what you said you would? If yes, good. If no, why not? Not to beat yourself up, just to stay real. The gap between who you are and who you want to be closes one honest evening at a time.</p>
+    </div>
+    <div class="daily-card">
+      <p class="daily-time">Always</p>
+      <h3>Do not lower the standard when no one is watching</h3>
+      <p>That is actually when it matters most. The version of you that shows up when there is no audience, no applause, no one checking, that is the real you. Make her someone you are proud of.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AFFIRMATIONS -->
+<section id="affirmations">
+  <p class="section-label">Read this on the hard days</p>
+  <h2 class="section-title">Things I know<br><em>to be true.</em></h2>
+  <div class="divider"></div>
+  <div class="affirmation-grid">
+    <div class="affirmation"><p>I do not shrink to fit spaces <span>not built for me.</span></p></div>
+    <div class="affirmation"><p>My ambition is not too much. <span>It is exactly enough.</span></p></div>
+    <div class="affirmation"><p>I am allowed to be <span>both soft and powerful.</span></p></div>
+    <div class="affirmation"><p>I build in public. I grow <span>without permission.</span></p></div>
+    <div class="affirmation"><p>My craft is valid. My degree is valid. <span>All of me is valid.</span></p></div>
+    <div class="affirmation"><p>I am not behind. I am on <span>my own timeline.</span></p></div>
+    <div class="affirmation"><p>I choose the rooms I walk into. <span>I own them when I arrive.</span></p></div>
+    <div class="affirmation"><p>I am not waiting to become someone. <span>I am already her.</span></p></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <p class="section-label">The Plan</p>
+  <h2 class="section-title">Her <em>Roadmap</em></h2>
+  <div class="divider"></div>
+  <div class="roadmap-grid">
+    <div class="roadmap-card" data-phase="Now">
+      <h3>Build the Foundation</h3>
+      <p>Establishing her presence, sharpening her skills, and showing up consistently in both tech and beauty.</p>
+      <ul>
+        <li>Complete CS degree with distinction</li>
+        <li>Grow nail tech clientele</li>
+        <li>Launch personal brand online</li>
+        <li>Build a portfolio of work</li>
+      </ul>
+    </div>
+    <div class="roadmap-card" data-phase="Next">
+      <h3>Expand the Reach</h3>
+      <p>Taking what she has built and making it visible, to the right people, in the right rooms.</p>
+      <ul>
+        <li>Grow social media presence</li>
+        <li>Collaborate with other creatives</li>
+        <li>Speak on topics she cares about</li>
+        <li>Monetize her nail art brand</li>
+      </ul>
+    </div>
+    <div class="roadmap-card" data-phase="Future">
+      <h3>Own the Space</h3>
+      <p>A tech career that funds her freedom, a beauty brand that reflects her artistry, and a voice that matters.</p>
+      <ul>
+        <li>Launch a nail tech studio</li>
+        <li>Work in tech on her own terms</li>
+        <li>Mentor younger women in CS</li>
+        <li>Build something that lasts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WINS -->
+<section id="wins">
+  <p class="section-label">Already in Motion</p>
+  <h2 class="section-title">Her <em>Wins</em></h2>
+  <div class="divider"></div>
+  <div class="wins-list">
+    <div class="win-item">
+      <span class="win-number">01</span>
+      <div class="win-text">
+        <h4>Pursuing a CS Degree</h4>
+        <p>In a field where women are still underrepresented, she showed up anyway, and she is staying.</p>
+      </div>
+    </div>
+    <div class="win-item">
+      <span class="win-number">02</span>
+      <div class="win-text">
+        <h4>Built a Nail Tech Skill</h4>
+        <p>She did not wait for permission to be creative. She learned, she practiced, and she turned it into something real.</p>
+      </div>
+    </div>
+    <div class="win-item">
+      <span class="win-number">03</span>
+      <div class="win-text">
+        <h4>Knows Who She Is</h4>
+        <p>At 18, most people are still figuring it out. She has a point of view, a set of values, and the confidence to hold them.</p>
+      </div>
+    </div>
+    <div class="win-item">
+      <span class="win-number">04</span>
+      <div class="win-text">
+        <h4>Started Her Personal Brand</h4>
+        <p>This page is proof. She is not waiting for the right moment. She is creating it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-name">Simi</p>
+  <p class="footer-tagline">Always Becoming.</p>
+  <p>Built with intention. Designed for growth.</p>
+</footer>
+
+<script>
+(function() {
+  const input = document.getElementById('searchInput');
+  const noResults = document.getElementById('noResults');
+  let noResultsTimer;
+  let originalNodes = [];
+
+  function getTextNodes(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const tag = node.parentElement.tagName;
+        if (['SCRIPT','STYLE','NAV'].includes(tag)) return NodeFilter.FILTER_REJECT;
+        return node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    return nodes;
+  }
+
+  function clearHighlights() {
+    document.querySelectorAll('.search-highlight').forEach(el => {
+      el.replaceWith(document.createTextNode(el.textContent));
+    });
+    document.querySelectorAll('[data-original-text]').forEach(el => {
+      el.normalize();
+    });
+  }
+
+  function highlight(query) {
+    clearHighlights();
+    if (!query) return 0;
+
+    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    const nodes = getTextNodes(document.body);
+    let count = 0;
+    let firstMatch = null;
+
+    nodes.forEach(node => {
+      if (!regex.test(node.textContent)) return;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      let match;
+      const text = node.textContent;
+      while ((match = regex.exec(text)) !== null) {
+        frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'search-highlight';
+        mark.textContent = match[0];
+        frag.appendChild(mark);
+        if (!firstMatch) firstMatch = mark;
+        last = regex.lastIndex;
+        count++;
+      }
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    if (firstMatch) firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return count;
+  }
+
+  input.addEventListener('input', function() {
+    const q = this.value.trim();
+    clearTimeout(noResultsTimer);
+    const count = highlight(q);
+    if (q && count === 0) {
+      noResults.classList.add('show');
+      noResultsTimer = setTimeout(() => noResults.classList.remove('show'), 2500);
+    } else {
+      noResults.classList.remove('show');
+    }
+  });
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { this.value = ''; clearHighlights(); noResults.classList.remove('show'); }
+  });
+})();
+</script>
+</body>
+</html>
